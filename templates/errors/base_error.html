@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Error
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    <style>
+
+        body{
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            min-height:100vh;
+
+            background:#f8fafc;
+
+            font-family:Segoe UI,Tahoma,sans-serif;
+
+        }
+
+        .error-card{
+
+            width:500px;
+            max-width:90%;
+
+            background:white;
+
+            border-radius:18px;
+
+            padding:50px;
+
+            text-align:center;
+
+            box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+        }
+
+        .error-code{
+
+            font-size:80px;
+            font-weight:bold;
+
+            color:#2563eb;
+
+            margin-bottom:10px;
+
+        }
+
+        h2{
+
+            margin-bottom:20px;
+
+            color:#1f2937;
+
+        }
+
+        p{
+
+            color:#64748b;
+
+            margin-bottom:35px;
+
+            line-height:1.6;
+
+        }
+
+        a{
+
+            display:inline-block;
+
+            padding:14px 25px;
+
+            background:#2563eb;
+
+            color:white;
+
+            text-decoration:none;
+
+            border-radius:12px;
+
+            transition:.3s;
+
+        }
+
+        a:hover{
+
+            background:#1d4ed8;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="error-card">
+
+    <div class="error-code">
+        {% block code %}
+        000
+        {% endblock %}
+    </div>
+
+    <h2>
+        {% block heading %}
+        Error
+        {% endblock %}
+    </h2>
+
+    <p>
+        {% block message %}
+        Something went wrong.
+        {% endblock %}
+    </p>
+
+    <a href="/dashboard/">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

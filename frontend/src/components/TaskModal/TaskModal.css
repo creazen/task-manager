@@ -1,0 +1,514 @@
+.task-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 100;
+
+    animation: modal-overlay-in 180ms ease;
+}
+
+.task-modal {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    padding: 32px;
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0, 0, 0, 0.18);
+
+    animation: modal-in 220ms ease;
+}
+
+.task-modal-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 32px;
+}
+
+.task-modal-eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--color-text-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+.task-modal-header h2 {
+    margin: 0 0 8px;
+
+    color: var(--color-text);
+
+    font-size: 26px;
+    letter-spacing: -1px;
+}
+
+.task-modal-header p {
+    margin: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.task-modal-close {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--color-text);
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.task-modal-close:hover {
+    background: var(--color-bg);
+
+    border-color: var(--color-text-muted);
+
+    transform: rotate(5deg);
+}
+
+/* =========================
+   Form
+========================= */
+
+.task-modal-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.task-modal-form label {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    color: var(--color-text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.task-modal-form input,
+.task-modal-form textarea,
+.task-modal-form select {
+    width: 100%;
+
+    padding: 12px 13px;
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    outline: none;
+
+    background: var(--color-bg);
+    color: var(--color-text);
+
+    font-size: 14px;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.task-modal-form textarea {
+    resize: vertical;
+
+    min-height: 110px;
+}
+
+.task-modal-form input:focus,
+.task-modal-form textarea:focus,
+.task-modal-form select:focus {
+    background: var(--color-surface);
+
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 0 3px
+        color-mix(
+            in srgb,
+            var(--color-accent) 12%,
+            transparent
+        );
+}
+
+.task-modal-row {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+/* =========================
+   Actions
+========================= */
+
+.task-modal-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 12px;
+    padding-top: 24px;
+
+    border-top:
+        1px solid
+        var(--color-border);
+}
+
+.task-modal-cancel,
+.task-modal-submit {
+    padding: 11px 18px;
+
+    border-radius: var(--radius-md);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.task-modal-cancel {
+    border:
+        1px solid
+        var(--color-border);
+
+    background: transparent;
+
+    color: var(--color-text);
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.task-modal-cancel:hover {
+    background: var(--color-bg);
+
+    border-color:
+        var(--color-text-muted);
+}
+
+.task-modal-submit {
+    border:
+        1px solid
+        var(--color-accent);
+
+    background:
+        var(--color-accent);color:
+        var(--color-accent-text);
+
+    transition:
+        background var(--transition-fast),
+        transform var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+.task-modal-submit:hover {
+    opacity: 0.9;
+
+    transform: translateY(-1px);
+}
+
+/* =========================
+   Image Upload
+========================= */
+
+.task-image-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.task-image-label {
+    color: var(--color-text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.task-image-upload {
+    width: 100%;
+    min-height: 150px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 24px;
+
+    border:
+        1px dashed
+        var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-bg);
+
+    color: var(--color-text-muted);
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition-fast),
+        background var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.task-image-upload:hover {
+    border-color:
+        var(--color-accent);
+
+    background:
+        var(--color-surface);
+
+    color:
+        var(--color-text);
+}
+
+.task-image-upload-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 6px;
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: 50%;
+
+    background:
+        var(--color-surface);
+
+    color:
+        var(--color-text);
+
+    font-size: 24px;
+    font-weight: 300;
+}
+
+.task-image-upload strong {
+    color: var(--color-text);
+
+    font-size: 14px;
+}
+
+.task-image-upload span:last-child {
+    font-size: 11px;
+}
+
+/* =========================
+   Image Preview
+========================= */
+
+.task-image-preview {
+    position: relative;
+
+    width: 100%;
+    height: 180px;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-md);
+
+    background:
+        var(--color-bg);
+
+    border:
+        1px solid
+        var(--color-border);
+}
+
+.task-image-preview img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+.task-image-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: flex-end;
+
+    padding: 12px;
+
+    background:
+        linear-gradient(
+            transparent 45%,
+            rgba(0, 0, 0, 0.55)
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity var(--transition-fast);
+}
+
+.task-image-preview:hover
+.task-image-overlay {
+    opacity: 1;
+}
+
+.task-image-overlay button {
+    padding: 8px 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background:
+        var(--color-accent);
+
+    color:
+        var(--color-accent-text);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.task-image-overlay button:hover {
+    opacity: 0.9;
+}
+
+/* =========================
+   Animations
+========================= */
+
+@keyframes modal-overlay-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 600px) {
+    .task-modal-overlay {
+        padding: 16px;
+    }
+
+    .task-modal {
+        padding: 24px;
+
+        max-height:
+            calc(100vh - 32px);
+    }
+
+    .task-modal-row {
+        grid-template-columns: 1fr;
+    }
+
+    .task-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .task-modal-cancel,
+    .task-modal-submit {
+        width: 100%;
+    }
+}

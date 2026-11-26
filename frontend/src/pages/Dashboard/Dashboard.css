@@ -1,0 +1,436 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-6);
+}
+
+
+/* =========================
+   WELCOME
+========================= */
+
+.dashboard-welcome {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-5);
+}
+
+
+.dashboard-eyebrow,
+.section-eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--color-text-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+
+.dashboard-welcome h2 {
+    margin: 0 0 8px;
+
+    font-size: 34px;
+    line-height: 1.15;
+
+    letter-spacing: -1.5px;
+}
+
+
+.dashboard-welcome p {
+    margin: 0;
+
+    color: var(--color-text-muted);
+
+    line-height: 1.6;
+}
+
+
+.dashboard-primary-button {
+    flex-shrink: 0;
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--color-accent);
+
+    color: var(--color-accent-text);
+
+    font-weight: 600;
+
+    transition:
+        transform
+        var(--transition-fast),
+
+        opacity
+        var(--transition-fast);
+}
+
+
+.dashboard-primary-button:hover {
+    transform:
+        translateY(-1px);
+
+    opacity: 0.9;
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.dashboard-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: var(--space-4);
+}
+
+
+.dashboard-stat {
+    min-height: 150px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding:
+        var(--space-5);
+
+    background:
+        var(--color-surface);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius:
+        var(--radius-lg);
+
+    transition:
+        transform
+        var(--transition-fast),
+
+        box-shadow
+        var(--transition-fast);
+}
+
+
+.dashboard-stat:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.05);
+}
+
+
+.stat-label {
+    color:
+        var(--color-text-muted);
+
+    font-size: 13px;
+}
+
+
+.stat-value {
+    margin-top: auto;
+
+    font-size: 38px;
+
+    line-height: 1;
+
+    letter-spacing: -1.5px;
+}
+
+
+.stat-note {
+    margin-top: 10px;
+
+    color:
+        var(--color-text-muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.dashboard-progress {
+    padding:
+        var(--space-5);
+
+    background:
+        var(--color-surface);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius:
+        var(--radius-lg);
+}
+
+
+.progress-header {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom:
+        var(--space-5);
+}
+
+
+.progress-header h3 {
+    margin: 0;
+
+    font-size: 20px;
+
+    letter-spacing: -0.5px;
+}
+
+
+.progress-header strong {
+    font-size: 28px;
+
+    letter-spacing: -1px;
+}
+
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background:
+        var(--color-bg);
+}
+
+
+.progress-fill {
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        var(--color-text);
+
+    transition:
+        width
+        500ms ease;
+}
+
+
+.progress-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 10px;
+
+    color:
+        var(--color-text-muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   ACTIVITY
+========================= */
+
+.dashboard-activity {
+    padding:
+        var(--space-5);
+
+    background:
+        var(--color-surface);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius:
+        var(--radius-lg);
+}
+
+
+.section-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom:
+        var(--space-5);
+}
+
+
+.section-header h3 {
+    margin: 0;
+
+    font-size: 20px;
+
+    letter-spacing: -0.5px;
+}
+
+
+.section-link {
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color:
+        var(--color-text-muted);
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+.section-link:hover {
+    color:
+        var(--color-text);
+}
+/* =========================
+   EMPTY ACTIVITY
+========================= */
+
+.activity-empty {
+    min-height: 180px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border:
+        1px dashed
+        var(--color-border);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--color-bg);
+}
+
+
+.activity-empty-icon {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 12px;
+
+    border-radius: 50%;
+
+    background:
+        var(--color-surface);
+
+    border:
+        1px solid
+        var(--color-border);
+}
+
+
+.activity-empty h4 {
+    margin: 0 0 6px;
+
+    font-size: 14px;
+}
+
+
+.activity-empty p {
+    margin: 0;
+
+    color:
+        var(--color-text-muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+    .dashboard-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 700px) {
+    .dashboard {
+        gap: var(--space-5);
+    }
+
+    .dashboard-welcome {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 28px;
+    }
+
+    .dashboard-primary-button {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 500px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-progress,
+    .dashboard-activity {
+        padding: var(--space-4);
+    }
+
+    .progress-header {
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+}
+

@@ -1,0 +1,8 @@
+.app-main {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+}
+
+.main-content {
+    padding: var(--space-7);
+}
